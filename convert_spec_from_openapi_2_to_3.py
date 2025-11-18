@@ -226,7 +226,7 @@ def convert_schema(api, verbose=False, request=None):
 
 # file suffix -> read(handle) function, write(data, handle) function
 format_functions = {
-    '.json': {'load': json.load, 'dump': json.dump},
+    '.json': {'load': json.load, 'dump': lambda obj, f: json.dump(obj, f, indent=4, ensure_ascii=False)},
     '.yaml': {'load': yaml.full_load, 'dump': yaml.dump},
 }
 
@@ -252,7 +252,7 @@ if __name__ == '__main__':
         print(f"ERROR: {args.input_file} not found")
         exit(1)
     for param, fname in (('input', args.input_file,), ('output', args.output_file,)):
-        for ext, format_function in format_functions.items()
+        for ext, format_function in format_functions.items():
             if fname.endswith(ext):
                 break
         else:
